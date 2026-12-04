@@ -21,8 +21,16 @@ public class HangmanModel{
 
     }
 
-    public void begriffHinzufuegen(String begriff){
+    public static void begriffHinzufuegen(){
+        try (PrintWriter out = new PrintWriter("HangmanBegriffe.txt", StandardCharsets.UTF_8)) {
+            for(String zeile:zeilen){
+                out.println(zeile);
+            }
+        }
+    }
 
+    public static void main(String []args){
+        begriffHinzufuegen();
     }
 
     public void begriffEntfernen(int index){
