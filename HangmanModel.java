@@ -6,7 +6,7 @@
 public class HangmanModel{
     private String[] begriffe;
     private String aktuellerBegriff;
-    private int erlaubteFalsche;
+    private static final int ERLAUBTE_FALSCHE=6; //Der Hangman darf maximal 6 Körperteile gezeichnet werden
     private int falscheEingaben;
     private int richtigeEingaben;
     private int gesamtEingaben;
@@ -14,8 +14,7 @@ public class HangmanModel{
     private int runden;
     private char[] gerateneBuchstaben;
 
-    public HangmanModel(int erlaubteVersuche){
-
+    public HangmanModel(){
     }
 
     public boolean eingabeUeberpruefen(char eingabe){
