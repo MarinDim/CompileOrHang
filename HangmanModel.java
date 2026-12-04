@@ -1,8 +1,32 @@
 /**
- * Eine Klasse für den View unseres Projekts, andere Klassen werden davon erben, beinhaltet einen abstrakten Konstruktor
+ * Eine Klasse für den Model unseres Projekts, verwaltet die Daten und die Logik
  * @author Marin Dimoski
  * @version 04-12-2026
  */
-public class HangmanView{
+public class HangmanModel{
+    private String[] begriffe;
+    private String aktuellerBegriff;
+    private int erlaubteFalsche;
+    private int falscheEingaben;
+    private int richtigeEingaben;
+    private int gesamtEingaben;
+    private int score;
+    private int runden;
+    private char[] gerateneBuchstaben;
 
+    public HangmanModel(int erlaubteVersuche){
+
+    }
+
+    public boolean eingabeUeberpruefen(char eingabe){
+
+    }
+
+    public void begriffHinzufuegen(String begriff){
+
+    }
+
+    public void begriffEntfernen(int index){
+        
+    }
 }
