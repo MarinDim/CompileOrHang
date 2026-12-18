@@ -26,6 +26,7 @@ public class HangmanModel {
 
     public HangmanModel() {
         this.gerateneBuchstaben=new char[0];
+        aktuellerBegriff="";
     }
 
     public boolean eingabeUeberpruefen(char eingabe) {
@@ -46,7 +47,7 @@ public class HangmanModel {
         char[] neu = new char[gerateneBuchstaben.length + 1];
 
         //Überprüfen, ob die eingegebene Buchstabe schon eingegeben wurde
-        for (int i = 0; i < neu.length; i++) {
+        for (int i = 0; i < gerateneBuchstaben.length; i++) {
             neu[i] = gerateneBuchstaben[i];
         }
 
@@ -59,6 +60,7 @@ public class HangmanModel {
             if (aktuellerBegriff.charAt(i) == buchstabe) {
                 richtigeEingaben++;
                 richtig= true;
+                break;
             } else {
                 falscheEingaben++;
                 richtig= false;
