@@ -1,4 +1,7 @@
-public class HangmanController{
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+public class HangmanController implements ActionListener {
     private HangmanModel model;
     private HangmanStart startScreen;
     private HangmanPlay playScreen;
@@ -35,6 +38,24 @@ public class HangmanController{
         spielstandPruefen();
     }
     public void spielstandPruefen(){
+        if(falscheEingaben >= erlaubteFalsche){
+            ergebnisBerechnen();
+            endZeigen();
+        }else if(richtigeEingaben == aktuellerBegriff.length()){
+            ergebnisBerechnen();
+            endZeigen();
+        }
+    }
+    public void ergebnisBerechnen(){
+        int score = model.getScore();
+        boolean erg = model.getFalscheEingaben() < model.getErlaubteFalsche();
+        endScreen.ergebnisAnzeigen(score, erg);
+    }
 
+    @Override
+    public void actionPerformed(ActionEvent e){
+        if(e.getSource() instanceof ){
+
+        }
     }
 }
