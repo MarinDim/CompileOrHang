@@ -13,10 +13,10 @@ import java.util.List;
  * @author Marin Dimoski
  * @version 04-12-2026
  */
-public class HangmanModel{
+public class HangmanModel {
     private String[] begriffe;
     private String aktuellerBegriff;
-    private static final int ERLAUBTE_FALSCHE=6; //Der Hangman darf maximal 6 Körperteile gezeichnet werden
+    private static final int ERLAUBTE_FALSCHE = 6; //Der Hangman darf maximal 6 Körperteile gezeichnet werden
     private int falscheEingaben;
     private int richtigeEingaben;
     private int gesamtEingaben;
@@ -24,12 +24,49 @@ public class HangmanModel{
     private int runden;
     private char[] gerateneBuchstaben;
 
-    public HangmanModel(){
+    public HangmanModel() {
+        this.gerateneBuchstaben=new char[0];
     }
 
-    public boolean eingabeUeberpruefen(char eingabe){
-        return false;
+    public boolean eingabeUeberpruefen(char eingabe) {
+        if (aktuellerBegriff == null || aktuellerBegriff.isEmpty()) {
+            return false;
+        }
+
+        char buchstabe = Character.toLowerCase(eingabe);
+
+        gesamtEingaben++; //Anzahl der gesamten Eingaben wird um 1 erhöht
+
+        for (char c : gerateneBuchstaben) {
+            if (c == buchstabe) {
+                return false;
+            }
+        }
+
+        char[] neu = new char[gerateneBuchstaben.length + 1];
+
+        //Überprüfen, ob die eingegebene Buchstabe schon eingegeben wurde
+        for (int i = 0; i < neu.length; i++) {
+            neu[i] = gerateneBuchstaben[i];
+        }
+
+        neu[gerateneBuchstaben.length] = buchstabe;
+        gerateneBuchstaben = neu;
+
+        //Überprüfen, ob die Buchstabe im Wort vorhanden ist
+        boolean richtig=false;
+        for (int i = 0; i < aktuellerBegriff.length(); i++) {
+            if (aktuellerBegriff.charAt(i) == buchstabe) {
+                richtigeEingaben++;
+                richtig= true;
+            } else {
+                falscheEingaben++;
+                richtig= false;
+            }
+        }
+        return richtig;
     }
+
 
     public void zufallsBegriff()throws IOException{
         Random zufall=new Random();
